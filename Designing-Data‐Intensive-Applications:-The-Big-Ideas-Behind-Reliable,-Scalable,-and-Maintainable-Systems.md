@@ -1,5 +1,12 @@
 หนังสือ "Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems" เขียนโดย Martin Kleppmann เป็นหนังสือที่มุ่งเน้นแนวคิดสำคัญเบื้องหลังการออกแบบระบบที่เน้นข้อมูล (data-intensive systems) ที่เชื่อถือได้ ปรับขนาดได้ และบำรุงรักษาได้
 
+<p align="center">
+<img src="https://m.media-amazon.com/images/I/91YfNb49PLL._SL1500_.jpg" 
+        alt="Picture" 
+        height="300" 
+        style="display: block; margin: 0 auto" />
+</p>
+
 **ภาพรวมของหนังสือ:**
 
 *   **ผู้เขียนและวัตถุประสงค์:** Martin Kleppmann เป็นนักวิจัยด้านระบบกระจาย (distributed systems) และอดีตวิศวกรซอฟต์แวร์ที่ LinkedIn และ Rapportive หนังสือเล่มนี้มีเป้าหมายเพื่อช่วยให้วิศวกรซอฟต์แวร์เข้าใจสิ่งที่เกิดขึ้นภายในฐานข้อมูลและระบบประมวลผลข้อมูลหลัก ๆ และเพื่อนำเสนอหลักการและการแลกเปลี่ยนที่สำคัญสำหรับระบบข้อมูล
