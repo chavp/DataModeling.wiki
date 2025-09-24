@@ -54,12 +54,11 @@
 
 *   **ความสัมพันธ์ (Relationships):**
     *   ความสัมพันธ์แบบ **บังคับ (Mandatory)** แสดงด้วยเส้นต่อเนื่อง (1) และแบบ **เลือกได้ (Optional)** แสดงด้วยเส้นประ (0..m)>
+    *   **Cardinality** (หนึ่งต่อหนึ่ง, หนึ่งต่อมาก, มากต่อมาก) กำหนดโดยการใช้ **Crowsfoot** (เส้นสามง่าม)
 
     <p align="center">
       <img height="300" alt="image" src="https://github.com/user-attachments/assets/5c6e56e8-34c2-4bd2-a85c-54c74f6af89c" />
     </p>
-
-    *   **Cardinality** (หนึ่งต่อหนึ่ง, หนึ่งต่อมาก, มากต่อมาก) กำหนดโดยการใช้ **Crowsfoot** (เส้นสามง่าม)
 
 **การแปลงแบบจำลองข้อมูลสำหรับคลังข้อมูล (Data Warehouse)**
 
