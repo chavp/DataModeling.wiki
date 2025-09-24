@@ -33,13 +33,32 @@
 สัญกรณ์ (Conventions) ที่ใช้ในการนำเสนอแบบจำลองในหนังสือเล่มนี้ได้แก่:
 
 *   **เอนทิตี (Entities):** แสดงด้วยตัวพิมพ์ใหญ่ทั้งหมด (เช่น ORDER) และใช้กล่องที่มีมุมโค้งมน
+
+<p align="center">
+<img height="200" alt="image" src="https://github.com/user-attachments/assets/9e2165e6-4276-4cdb-8f3e-f003d2fda305" />
+</p>
+
 *   **แอตทริบิวต์ (Attributes):** แสดงด้วยตัวหนาตัวเล็ก
     *   **#** นำหน้าแอตทริบิวต์ที่เป็นส่วนหนึ่งของคีย์หลัก (Primary Key)
     *   **\*** นำหน้าแอตทริบิวต์ที่บังคับ (Mandatory)
     *   **o** นำหน้าแอตทริบิวต์ที่เลือกได้ (Optional)
+
+<p align="center">
+<img height="200" alt="image" src="https://github.com/user-attachments/assets/c35b1b8e-b4eb-40f7-8f67-2ed4943ba487" />
+</p>
+
 *   **คีย์นอก (Foreign Key) แบบสืบทอด:** ใช้เครื่องหมาย **ทิลด์ (Tilde, "~")** บนเส้นความสัมพันธ์เพื่อแสดงว่าคีย์นอกที่สืบทอดมานั้นเป็นส่วนหนึ่งของคีย์หลักของเอนทิตีย่อย (child entity)
+<p align="center">
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/0e67a516-81fd-4257-ae66-e52cb141e1bf" />
+</p>
+
 *   **ความสัมพันธ์ (Relationships):**
-    *   ความสัมพันธ์แบบ **บังคับ (Mandatory)** แสดงด้วยเส้นต่อเนื่อง และแบบ **เลือกได้ (Optional)** แสดงด้วยเส้นประ
+    *   ความสัมพันธ์แบบ **บังคับ (Mandatory)** แสดงด้วยเส้นต่อเนื่อง (1) และแบบ **เลือกได้ (Optional)** แสดงด้วยเส้นประ (0..m)>
+
+    <p align="center">
+      <img width="2245" height="944" alt="image" src="https://github.com/user-attachments/assets/5c6e56e8-34c2-4bd2-a85c-54c74f6af89c" />
+    </p>
+
     *   **Cardinality** (หนึ่งต่อหนึ่ง, หนึ่งต่อมาก, มากต่อมาก) กำหนดโดยการใช้ **Crowsfoot** (เส้นสามง่าม)
 
 **การแปลงแบบจำลองข้อมูลสำหรับคลังข้อมูล (Data Warehouse)**
