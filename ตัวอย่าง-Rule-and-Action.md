@@ -171,7 +171,7 @@ COMPOSITE | รวมหลาย expression เข้าด้วยกัน |
 <li><strong>ทดสอบง่าย</strong> - ทดสอบแต่ละส่วนแยกกันได้</li>
 <li><strong>บำรุงรักษาง่าย</strong> - แก้ไข expression ย่อย ส่งผลกับทุก Rule ที่ใช้</li>
 </ol>
-<p>มีคำถามเพิ่มเติมหรือต้องการดูตัวอย่างเพิ่มไหมครับ?</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -358,6 +358,6 @@ function | ใช้ function | function_name = "DATEDIFF"
 <li>✅ ระบบต้องแปลงค่าจาก field ทั้ง 2 ตัวมาเปรียบเทียบกัน</li>
 <li>✅ รองรับ data_type = "date" สำหรับการเปรียบเทียบวันที่</li>
 </ol>
-<p>มีคำถามเพิ่มเติมหรือต้องการดูตัวอย่างอื่นไหมครับ?</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
