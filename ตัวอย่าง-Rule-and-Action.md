@@ -174,3 +174,190 @@ COMPOSITE | รวมหลาย expression เข้าด้วยกัน |
 <p>มีคำถามเพิ่มเติมหรือต้องการดูตัวอย่างเพิ่มไหมครับ?</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+
+***
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>ตัวอย่าง Logic Expression: ExpiryDate &gt; EffectiveDate</h1>
+<p>นี่คือตัวอย่างการเปรียบเทียบ <strong>2 Fields กัน</strong> แทนที่จะเป็น Field กับ Value คงที่</p>
+<hr>
+<h2>1. SIMPLE Expression (เปรียบเทียบ 2 Fields)</h2>
+<p><strong>กรณี:</strong> "วันหมดอายุต้องมากกว่าวันที่มีผล"</p>
+<pre><code class="language-sql">Expression: ExpiryDate &gt; EffectiveDate
+</code></pre>
+<h3>ตาราง LOGIC_EXPRESSION:</h3>
+<pre><code>expression_id: 700
+expression_name: "Valid Date Range Check"
+expression_type: "SIMPLE"
+root_operator: NULL
+</code></pre>
+<h3>ตาราง EXPRESSION_ELEMENT:</h3>
+<pre><code>element_id | expression_id | element_type | field_name       | operator_id | value            | data_type | compare_type
+-----------|---------------|--------------|------------------|-------------|------------------|-----------|-------------
+701        | 700           | "condition"  | "ExpiryDate"     | 3 ("&gt;")     | "EffectiveDate"  | "date"    | "field"
+</code></pre>
+<p><strong>คำอธิบาย:</strong></p>
+<ul>
+<li><code>value = "EffectiveDate"</code> คือชื่อ field ที่ต้องการเปรียบเทียบ</li>
+<li>เพิ่มคอลัมน์ <code>compare_type</code> เพื่อบอกว่า value เป็น "field" หรือ "literal"</li>
+</ul>
+<hr>
+<h2>2. COMPLEX Expression (มีหลายเงื่อนไขเกี่ยวกับวันที่)</h2>
+<p><strong>กรณี:</strong> "ExpiryDate &gt; EffectiveDate AND ExpiryDate &lt;= CURRENT_DATE + 1 ปี"</p>
+<pre><code class="language-sql">Expression: (ExpiryDate &gt; EffectiveDate) AND 
+            (ExpiryDate &lt;= DATEADD(year, 1, CURRENT_DATE))
+</code></pre>
+<h3>ตาราง LOGIC_EXPRESSION:</h3>
+<pre><code>expression_id: 710
+expression_name: "Valid Date Range with Max Period"
+expression_type: "COMPLEX"
+root_operator: "AND"
+</code></pre>
+<h3>ตาราง EXPRESSION_ELEMENT:</h3>
+<pre><code>element_id | expression_id | parent_element_id | element_type | field_name      | operator_id | value               | data_type | compare_type
+-----------|---------------|-------------------|--------------|-----------------|-------------|---------------------|-----------|-------------
+711        | 710           | NULL              | "condition"  | "ExpiryDate"    | 3 ("&gt;")     | "EffectiveDate"     | "date"    | "field"
+712        | 710           | NULL              | "condition"  | "ExpiryDate"    | 5 ("&lt;=")    | "CURRENT_DATE+365d" | "date"    | "expression"
+</code></pre>
+<hr>
+<h2>3. COMPLEX Expression (ตรวจสอบความถูกต้องของช่วงวันที่ที่ซับซ้อน)</h2>
+<p><strong>กรณี:</strong> "วันเริ่มใช้งานต้องไม่เป็นอดีต AND วันหมดอายุต้องห่างจากวันเริ่มต้นอย่างน้อย 30 วัน"</p>
+<pre><code class="language-sql">Expression: (EffectiveDate &gt;= CURRENT_DATE) AND 
+            (DATEDIFF(day, EffectiveDate, ExpiryDate) &gt;= 30)
+</code></pre>
+<h3>ตาราง LOGIC_EXPRESSION:</h3>
+<pre><code>expression_id: 720
+expression_name: "Future Date with Minimum Duration"
+expression_type: "COMPLEX"
+root_operator: "AND"
+</code></pre>
+<h3>ตาราง EXPRESSION_ELEMENT:</h3>
+<pre><code>element_id | expression_id | parent_element_id | element_type | field_name      | operator_id | value          | data_type | compare_type | function_name
+-----------|---------------|-------------------|--------------|-----------------|-------------|----------------|-----------|--------------|---------------
+721        | 720           | NULL              | "condition"  | "EffectiveDate" | 4 ("&gt;=")    | "CURRENT_DATE" | "date"    | "system"     | NULL
+722        | 720           | NULL              | "function"   | NULL            | 4 ("&gt;=")    | "30"           | "integer" | "literal"    | "DATEDIFF"
+</code></pre>
+<h3>ตาราง FUNCTION_PARAMETER (เพิ่มเติม):</h3>
+<pre><code>param_id | element_id | param_order | param_type | param_value
+---------|------------|-------------|------------|----------------
+7221     | 722        | 1           | "literal"  | "day"
+7222     | 722        | 2           | "field"    | "EffectiveDate"
+7223     | 722        | 3           | "field"    | "ExpiryDate"
+</code></pre>
+<hr>
+<h2>4. COMPOSITE Expression (รวมเงื่อนไขหลายแบบ)</h2>
+<p><strong>กรณี:</strong> "สัญญาที่มีอายุครบและยังไม่หมดอายุ"</p>
+<p>ใช้ Expression ย่อย 2 ตัว:</p>
+<ul>
+<li>Expression 730: ExpiryDate &gt; CURRENT_DATE (ยังไม่หมดอายุ)</li>
+<li>Expression 740: EffectiveDate &lt;= CURRENT_DATE (มีผลแล้ว)</li>
+</ul>
+<h3>Expression 730:</h3>
+<pre><code>expression_id: 730
+expression_name: "Not Expired"
+expression_type: "SIMPLE"
+</code></pre>
+<p>EXPRESSION_ELEMENT:</p>
+<pre><code>element_id | expression_id | element_type | field_name   | operator_id | value          | compare_type
+-----------|---------------|--------------|--------------|-------------|----------------|-------------
+731        | 730           | "condition"  | "ExpiryDate" | 3 ("&gt;")     | "CURRENT_DATE" | "system"
+</code></pre>
+<h3>Expression 740:</h3>
+<pre><code>expression_id: 740
+expression_name: "Already Effective"
+expression_type: "SIMPLE"
+</code></pre>
+<p>EXPRESSION_ELEMENT:</p>
+<pre><code>element_id | expression_id | element_type | field_name       | operator_id | value          | compare_type
+-----------|---------------|--------------|------------------|-------------|----------------|-------------
+741        | 740           | "condition"  | "EffectiveDate"  | 5 ("&lt;=")    | "CURRENT_DATE" | "system"
+</code></pre>
+<h3>Expression 750 (COMPOSITE):</h3>
+<pre><code>expression_id: 750
+expression_name: "Active Contract"
+expression_type: "COMPOSITE"
+root_operator: "AND"
+</code></pre>
+<p>EXPRESSION_ELEMENT:</p>
+<pre><code>element_id | expression_id | element_type        | child_expression_id | sequence_order
+-----------|---------------|---------------------|---------------------|---------------
+751        | 750           | "nested_expression" | 740                 | 1
+752        | 750           | "nested_expression" | 730                 | 2
+</code></pre>
+<p><strong>โครงสร้าง:</strong></p>
+<pre><code>Expression 750: Active Contract (AND)
+├── Expression 740: EffectiveDate &lt;= CURRENT_DATE
+└── Expression 730: ExpiryDate &gt; CURRENT_DATE
+</code></pre>
+<hr>
+<h2>5. ตัวอย่างที่ซับซ้อน: ตรวจสอบการต่ออายุสัญญา</h2>
+<p><strong>กรณี:</strong> "สัญญาที่ใกล้หมดอายุภายใน 30 วัน AND มีระยะเวลาสัญญาอย่างน้อย 90 วัน"</p>
+<pre><code class="language-sql">Expression: (DATEDIFF(day, CURRENT_DATE, ExpiryDate) &lt;= 30) AND
+            (DATEDIFF(day, EffectiveDate, ExpiryDate) &gt;= 90)
+</code></pre>
+<h3>ตาราง LOGIC_EXPRESSION:</h3>
+<pre><code>expression_id: 760
+expression_name: "Renewal Eligible Contract"
+expression_type: "COMPLEX"
+root_operator: "AND"
+</code></pre>
+<h3>ตาราง EXPRESSION_ELEMENT:</h3>
+<pre><code>element_id | expression_id | parent_element_id | element_type | operator_id | value | compare_type | function_name | function_params
+-----------|---------------|-------------------|--------------|-------------|-------|--------------|---------------|------------------
+761        | 760           | NULL              | "function"   | 5 ("&lt;=")    | "30"  | "literal"    | "DATEDIFF"    | "day,CURRENT_DATE,ExpiryDate"
+762        | 760           | NULL              | "function"   | 4 ("&gt;=")    | "90"  | "literal"    | "DATEDIFF"    | "day,EffectiveDate,ExpiryDate"
+</code></pre>
+<hr>
+<h2>ปรับปรุง Schema เพื่อรองรับการเปรียบเทียบ Field</h2>
+<h3>เพิ่มคอลัมน์ใน EXPRESSION_ELEMENT:</h3>
+<pre><code class="language-sql">ALTER TABLE EXPRESSION_ELEMENT ADD COLUMN compare_type VARCHAR(20);
+-- ค่าที่เป็นไปได้: 'literal', 'field', 'system', 'expression', 'function'
+
+ALTER TABLE EXPRESSION_ELEMENT ADD COLUMN function_name VARCHAR(50);
+-- สำหรับ function เช่น DATEDIFF, DATEADD, CONCAT, etc.
+
+ALTER TABLE EXPRESSION_ELEMENT ADD COLUMN function_params TEXT;
+-- JSON string เก็บพารามิเตอร์ของ function
+</code></pre>
+<h3>ตัวอย่างค่าใน compare_type:</h3>
+
+compare_type | คำอธิบาย | ตัวอย่าง
+-- | -- | --
+literal | ค่าคงที่ | value = "100"
+field | ฟิลด์อื่นในระบบ | value = "EffectiveDate"
+system | ค่าจากระบบ | value = "CURRENT_DATE", "CURRENT_USER"
+expression | นิพจน์คำนวณ | value = "CURRENT_DATE+30d"
+function | ใช้ function | function_name = "DATEDIFF"
+
+
+<hr>
+<h2>ตัวอย่าง Code การประมวลผล (Pseudo Code):</h2>
+<pre><code class="language-python">def evaluate_condition(element):
+    field_value = get_field_value(element.field_name)
+    
+    if element.compare_type == 'literal':
+        compare_value = element.value
+    elif element.compare_type == 'field':
+        compare_value = get_field_value(element.value)
+    elif element.compare_type == 'system':
+        compare_value = get_system_value(element.value)  # CURRENT_DATE, etc.
+    elif element.compare_type == 'function':
+        compare_value = execute_function(element.function_name, 
+                                        element.function_params)
+    
+    return apply_operator(field_value, element.operator_id, compare_value)
+</code></pre>
+<hr>
+<h2>สรุป:</h2>
+<p>สำหรับการเปรียบเทียบ <strong>ExpiryDate &gt; EffectiveDate</strong> คุณต้อง:</p>
+<ol>
+<li>✅ เก็บ <code>value = "EffectiveDate"</code> (ชื่อ field)</li>
+<li>✅ เพิ่ม <code>compare_type = "field"</code> เพื่อบอกว่านี่คือการเปรียบเทียบกับ field</li>
+<li>✅ ระบบต้องแปลงค่าจาก field ทั้ง 2 ตัวมาเปรียบเทียบกัน</li>
+<li>✅ รองรับ data_type = "date" สำหรับการเปรียบเทียบวันที่</li>
+</ol>
+<p>มีคำถามเพิ่มเติมหรือต้องการดูตัวอย่างอื่นไหมครับ?</p></body></html><!--EndFragment-->
+</body>
+</html>
