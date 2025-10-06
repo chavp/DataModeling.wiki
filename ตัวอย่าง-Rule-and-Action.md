@@ -1,3 +1,57 @@
+# ER Diagram สำหรับระบบ Rule Engine
+
+ฉันจะออกแบบ ER Diagram สำหรับระบบจัดการ Rule, Logic Expression และ Action ที่ยืดหยุ่นและขยายได้## คำอธิบาย Entity แต่ละตัว:
+
+### 1. **RULE** (กฎหลัก)
+- เก็บข้อมูลกฎพื้นฐาน เช่น ชื่อ คำอธิบาย สถานะ และลำดับความสำคัญ
+- มี status เช่น active, inactive, draft
+- มี priority สำหรับกำหนดลำดับการประมวลผล
+
+### 2. **LOGIC_EXPRESSION** (นิพจน์ตรรกะ)
+- เก็บโครงสร้างของเงื่อนไขที่ซับซ้อน
+- รองรับการซ้อนกันของเงื่อนไข (nested conditions)
+- `expression_type`: simple, complex, composite
+- `root_operator`: AND, OR, NOT
+
+### 3. **EXPRESSION_ELEMENT** (องค์ประกอบนิพจน์)
+- เก็บแต่ละส่วนของเงื่อนไข
+- `element_type`: condition, operator, nested_expression
+- รองรับการอ้อิงถึง expression อื่นผ่าน `child_expression_id`
+- `parent_element_id` สำหรับสร้าง tree structure
+
+### 4. **CONDITION_OPERATOR** (ตัวดำเนินการ)
+- เก็บตัว operator เช่น =, !=, >, <, CONTAINS, IN, BETWEEN
+- `applicable_types`: กำหนดว่า operator นี้ใช้กับ data type ไหนได้บ้าง
+
+### 5. **ACTION** (การกระทำ)
+- เก็บคำสั่งที่จะทำเมื่อ rule เป็นจริง
+- `action_type`: send_email, update_database, call_api, execute_function
+- `handler_class`: ชี้ไปที่ class หรือ function ที่จะทำงาน
+
+### 6. **ACTION_PARAMETER** (พารามิเตอร์ของ Action)
+- เก็บค่าพารามิเตอร์สำหรับแต่ละ action
+- ยืดหยุ่นรองรับ parameter ที่หลากหลาย
+
+### 7. **RULE_EXECUTION_LOG** (บันทึกการทำงาน)
+- เก็บประวัติการประมวลผล rule
+- ช่วยในการ debug และ audit
+
+## ตัวอย่างการใช้งาน:
+
+**Rule**: "ถ้ายอดขายมากกว่า 100,000 บาท และ ลูกค้าเป็นสมาชิก VIP ให้ส่งอีเมลแจ้งส่วนลด"
+
+- **RULE**: rule_name = "VIP Sales Promotion"
+- **LOGIC_EXPRESSION**: root_operator = "AND"
+- **EXPRESSION_ELEMENT**:
+  - Element 1: field_name="sales_amount", operator=">=", value="100000"
+  - Element 2: field_name="customer_tier", operator="=", value="VIP"
+- **ACTION**: action_type = "send_email", handler_class = "EmailService"
+- **ACTION_PARAMETER**: 
+  - parameter_name="template", value="vip_discount_promotion"
+  - parameter_name="discount_rate", value="15"
+
+***
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>ตัวอย่าง Logic Expression แบบ COMPLEX และ COMPOSITE</h1>
