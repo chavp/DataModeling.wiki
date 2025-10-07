@@ -3,7 +3,7 @@
 ER Diagram สำหรับระบบจัดการ Rule, Logic Expression และ Action ที่ยืดหยุ่นและขยายได้## คำอธิบาย Entity แต่ละตัว:
 
 <p align="center">
-<img width="959" height="627" alt="image" src="https://github.com/chavp/DataModeling/blob/main/docs/img/RuleNAction.drawio.png" />
+<img height="627" alt="image" src="https://github.com/chavp/DataModeling/blob/main/docs/img/RuleNAction.drawio.png" />
 </p>
 
 ### 1. **RULE** (กฎหลัก)
