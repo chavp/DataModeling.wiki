@@ -1,6 +1,8 @@
 # ER Diagram สำหรับระบบ Rule Engine
 
-ฉันจะออกแบบ ER Diagram สำหรับระบบจัดการ Rule, Logic Expression และ Action ที่ยืดหยุ่นและขยายได้## คำอธิบาย Entity แต่ละตัว:
+ER Diagram สำหรับระบบจัดการ Rule, Logic Expression และ Action ที่ยืดหยุ่นและขยายได้## คำอธิบาย Entity แต่ละตัว:
+
+<img width="959" height="627" alt="image" src="https://github.com/user-attachments/assets/81e17f3b-aec4-4ec7-8a0c-627a3d308e8f" />
 
 ### 1. **RULE** (กฎหลัก)
 - เก็บข้อมูลกฎพื้นฐาน เช่น ชื่อ คำอธิบาย สถานะ และลำดับความสำคัญ
